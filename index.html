@@ -1,0 +1,1045 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tsai-Shiou Hsieh - Ph.D. Data Analyst</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0A192F;
+            --accent: #64FFDA;
+            --light-bg: #F8F9FA;
+            --text-light: #8892B0;
+            --text-dark: #CCD6F6;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .data-dot {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            25% { transform: translateY(-20px) translateX(10px); }
+            50% { transform: translateY(-10px) translateX(-10px); }
+            75% { transform: translateY(-30px) translateX(5px); }
+        }
+
+        .grid-pattern {
+            background-image: 
+                linear-gradient(rgba(100, 255, 218, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(100, 255, 218, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .btn-primary {
+            background-color: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            padding: 12px 32px;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background-color: rgba(100, 255, 218, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(100, 255, 218, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: var(--accent);
+            color: var(--primary);
+            padding: 12px 32px;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(100, 255, 218, 0.4);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            bottom: -10px;
+            left: 0;
+            background: linear-gradient(90deg, var(--accent), transparent);
+        }
+
+        .card {
+            background: rgba(17, 34, 64, 0.8);
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            border-radius: 8px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px rgba(100, 255, 218, 0.1);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--accent), transparent);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.5rem;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            border: 3px solid var(--primary);
+        }
+
+        .skill-bar {
+            background: rgba(17, 34, 64, 0.5);
+            border-radius: 20px;
+            padding: 8px 16px;
+            margin: 8px;
+            display: inline-block;
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .skill-bar:hover {
+            background: rgba(100, 255, 218, 0.1);
+            border-color: var(--accent);
+            transform: scale(1.05);
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(17, 34, 64, 0.6);
+            border-radius: 8px;
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, rgba(17, 34, 64, 0.9), rgba(17, 34, 64, 0.7));
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 15px 40px rgba(100, 255, 218, 0.2);
+        }
+
+        .lang-bar {
+            background: rgba(17, 34, 64, 0.5);
+            border-radius: 10px;
+            height: 12px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .lang-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), #4ECDC4);
+            border-radius: 10px;
+            transition: width 1s ease;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(17, 34, 64, 0.5);
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            border-radius: 4px;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(17, 34, 64, 0.7);
+        }
+
+        .sticky-nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 25, 47, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .sticky-nav.scrolled {
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .timeline {
+                padding-left: 1.5rem;
+            }
+
+            .timeline-item::before {
+                left: -2rem;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        .kuse-branding {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(17, 34, 64, 0.5);
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            border-radius: 20px;
+            font-size: 0.875rem;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .kuse-branding:hover {
+            background: rgba(100, 255, 218, 0.1);
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .kuse-branding svg {
+            height: 1.2em;
+            width: auto;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.visible{visibility:visible}.relative{position:relative}.z-10{z-index:10}.mx-auto{margin-left:auto;margin-right:auto}.mb-12{margin-bottom:3rem}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mt-1{margin-top:0.25rem}.mt-12{margin-top:3rem}.mt-2{margin-top:0.5rem}.mt-8{margin-top:2rem}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-16{height:4rem}.min-h-screen{min-height:100vh}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-7xl{max-width:80rem}.list-inside{list-style-position:inside}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-12{gap:3rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-x-8 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(2rem * var(--tw-space-x-reverse));margin-left:calc(2rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.rounded-full{border-radius:9999px}.border-t{border-top-width:1px}.border-opacity-20{--tw-border-opacity:0.2}.bg-opacity-10{--tw-bg-opacity:0.1}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.from-\[\#112240\]{--tw-gradient-from:#112240 var(--tw-gradient-from-position);--tw-gradient-to:rgb(17 34 64 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-\[\#112240\]{--tw-gradient-to:#112240 var(--tw-gradient-to-position)}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-20{padding-top:5rem;padding-bottom:5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}@media (min-width: 640px){.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}}@media (min-width: 768px){.md\:col-span-2{grid-column:span 2 / span 2}.md\:mt-0{margin-top:0px}.md\:flex{display:flex}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-start{align-items:flex-start}.md\:justify-between{justify-content:space-between}.md\:text-left{text-align:left}.md\:text-4xl{font-size:2.25rem;line-height:2.5rem}.md\:text-7xl{font-size:4.5rem;line-height:1}.md\:text-base{font-size:1rem;line-height:1.5rem}.md\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style><style id="kgp-selected-style">
+  [data-kgp-selected]::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    width: 100%;
+    height: 100%;
+    box-sizing: content-box;
+    padding: 4px;
+    border-radius: 4px;
+    outline: 3px solid #FF6B35 !important;
+    box-shadow: 0 0 0 1px rgba(255, 107, 53, 0.3), 0 0 10px rgba(255, 107, 53, 0.4) !important;
+    z-index: 10000;
+    pointer-events: none;
+  }
+
+  [data-kgp-selected] {
+    position: relative;
+    outline: none;
+    cursor: default;
+  }
+
+  img[data-kgp-selected],
+  img[data-kgp-hover-selected],
+  [data-kgp-hover-selected],
+  [item-kgp-click-selected],
+  [item-kgp-selected] {
+    border: 3px solid #FF6B35 !important;
+    box-shadow: 0 0 0 1px rgba(255, 107, 53, 0.3), 0 0 15px rgba(255, 107, 53, 0.5) !important;
+    border-radius: 4px;
+  }
+
+  [data-kgp-hover-selected]::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    width: 100%;
+    height: 100%;
+    box-sizing: content-box;
+    padding: 2px;
+    border-radius: 4px;
+    outline: 2px solid #FFA366 !important;
+    box-shadow: 0 0 0 1px rgba(255, 163, 102, 0.3), 0 0 8px rgba(255, 163, 102, 0.4) !important;
+    z-index: 9999;
+    pointer-events: none;
+  }
+
+  [data-kgp-hover-selected] {
+    position: relative;
+    outline: none;
+  }
+</style></head>
+<body>
+    <!-- Navigation -->
+    <nav class="sticky-nav" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="text-accent font-bold text-xl">TSH</div>
+                <div class="hidden md:flex space-x-8 nav-menu">
+                    <a href="#about" class="nav-link text-sm font-medium hover:text-accent" style="">About</a>
+                    <a href="#experience" class="nav-link text-sm font-medium hover:text-accent">Experience</a>
+                    <a href="#skills" class="nav-link text-sm font-medium hover:text-accent">Skills</a>
+                    <a href="#projects" class="nav-link text-sm font-medium hover:text-accent">Projects</a>
+                    <a href="#education" class="nav-link text-sm font-medium hover:text-accent">Education</a>
+                    <a href="#contact" class="nav-link text-sm font-medium hover:text-accent">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center grid-pattern">
+        <div class="hero-bg" id="heroBg"><div class="data-dot" style="left: 32.9624%; top: 78.9203%; animation-delay: 5.07638s; animation-duration: 24.0311s;"></div><div class="data-dot" style="left: 1.07567%; top: 21.6826%; animation-delay: 15.1921s; animation-duration: 24.6331s;"></div><div class="data-dot" style="left: 94.3667%; top: 79.7627%; animation-delay: 9.50481s; animation-duration: 22.0669s;"></div><div class="data-dot" style="left: 55.4279%; top: 23.3148%; animation-delay: 0.0449651s; animation-duration: 20.6684s;"></div><div class="data-dot" style="left: 46.3025%; top: 22.1099%; animation-delay: 13.3297s; animation-duration: 22.7433s;"></div><div class="data-dot" style="left: 46.0491%; top: 87.4473%; animation-delay: 18.7662s; animation-duration: 20.5922s;"></div><div class="data-dot" style="left: 60.3322%; top: 17.6388%; animation-delay: 3.45471s; animation-duration: 15.0973s;"></div><div class="data-dot" style="left: 2.17906%; top: 20.6282%; animation-delay: 12.1689s; animation-duration: 20.4923s;"></div><div class="data-dot" style="left: 49.3107%; top: 71.6592%; animation-delay: 4.53699s; animation-duration: 21.0193s;"></div><div class="data-dot" style="left: 25.1358%; top: 87.3826%; animation-delay: 9.17438s; animation-duration: 16.8452s;"></div><div class="data-dot" style="left: 30.1118%; top: 89.8556%; animation-delay: 11.9191s; animation-duration: 17.942s;"></div><div class="data-dot" style="left: 68.5648%; top: 28.2108%; animation-delay: 13.0575s; animation-duration: 16.4941s;"></div><div class="data-dot" style="left: 86.5031%; top: 37.7072%; animation-delay: 16.7364s; animation-duration: 21.9922s;"></div><div class="data-dot" style="left: 70.4372%; top: 38.3468%; animation-delay: 8.73728s; animation-duration: 24.746s;"></div><div class="data-dot" style="left: 75.9683%; top: 90.4322%; animation-delay: 8.01308s; animation-duration: 24.6814s;"></div><div class="data-dot" style="left: 82.9045%; top: 6.77005%; animation-delay: 17.9895s; animation-duration: 19.5495s;"></div><div class="data-dot" style="left: 59.4865%; top: 99.1313%; animation-delay: 4.62297s; animation-duration: 21.5943s;"></div><div class="data-dot" style="left: 30.7291%; top: 38.6556%; animation-delay: 15.5315s; animation-duration: 16.8986s;"></div><div class="data-dot" style="left: 7.42906%; top: 3.46822%; animation-delay: 19.2404s; animation-duration: 15.4618s;"></div><div class="data-dot" style="left: 72.5702%; top: 60.3761%; animation-delay: 3.07371s; animation-duration: 22.5226s;"></div><div class="data-dot" style="left: 73.3872%; top: 63.4621%; animation-delay: 15.7999s; animation-duration: 22.7492s;"></div><div class="data-dot" style="left: 5.95336%; top: 58.9866%; animation-delay: 17.1461s; animation-duration: 21.8758s;"></div><div class="data-dot" style="left: 74.4887%; top: 13.4788%; animation-delay: 2.76336s; animation-duration: 24.5161s;"></div><div class="data-dot" style="left: 43.3539%; top: 7.48799%; animation-delay: 2.71597s; animation-duration: 20.5012s;"></div><div class="data-dot" style="left: 84.216%; top: 63.479%; animation-delay: 10.0473s; animation-duration: 18.3211s;"></div><div class="data-dot" style="left: 53.5599%; top: 26.0225%; animation-delay: 4.88341s; animation-duration: 22.3504s;"></div><div class="data-dot" style="left: 39.9662%; top: 89.2157%; animation-delay: 8.87445s; animation-duration: 18.5063s;"></div><div class="data-dot" style="left: 23.9565%; top: 68.3771%; animation-delay: 16.5406s; animation-duration: 22.3985s;"></div><div class="data-dot" style="left: 49.3274%; top: 12.5172%; animation-delay: 18.3347s; animation-duration: 22.3448s;"></div><div class="data-dot" style="left: 19.799%; top: 54.7304%; animation-delay: 4.91046s; animation-duration: 17.4594s;"></div><div class="data-dot" style="left: 75.6536%; top: 2.17857%; animation-delay: 13.8644s; animation-duration: 21.1101s;"></div><div class="data-dot" style="left: 39.321%; top: 41.6409%; animation-delay: 8.45021s; animation-duration: 21.0648s;"></div><div class="data-dot" style="left: 22.5329%; top: 70.9779%; animation-delay: 2.04546s; animation-duration: 22.2261s;"></div><div class="data-dot" style="left: 61.6057%; top: 10.2308%; animation-delay: 15.6535s; animation-duration: 19.0424s;"></div><div class="data-dot" style="left: 59.1519%; top: 97.2088%; animation-delay: 11.0548s; animation-duration: 16.7664s;"></div><div class="data-dot" style="left: 18.9544%; top: 33.6609%; animation-delay: 1.99242s; animation-duration: 17.4383s;"></div><div class="data-dot" style="left: 78.4095%; top: 59.2472%; animation-delay: 19.0671s; animation-duration: 17.5846s;"></div><div class="data-dot" style="left: 60.5655%; top: 3.27582%; animation-delay: 17.2358s; animation-duration: 24.3332s;"></div><div class="data-dot" style="left: 90.3868%; top: 26.2075%; animation-delay: 18.1863s; animation-duration: 22.5186s;"></div><div class="data-dot" style="left: 98.6141%; top: 60.3756%; animation-delay: 12.4681s; animation-duration: 18.5485s;"></div><div class="data-dot" style="left: 93.4599%; top: 13.5475%; animation-delay: 6.59896s; animation-duration: 15.5489s;"></div><div class="data-dot" style="left: 37.3752%; top: 19.3721%; animation-delay: 5.41778s; animation-duration: 18.1654s;"></div><div class="data-dot" style="left: 33.2055%; top: 22.0638%; animation-delay: 5.20447s; animation-duration: 24.6741s;"></div><div class="data-dot" style="left: 38.4212%; top: 9.33442%; animation-delay: 14.7052s; animation-duration: 15.9313s;"></div><div class="data-dot" style="left: 22.1546%; top: 69.2185%; animation-delay: 2.26454s; animation-duration: 23.5665s;"></div><div class="data-dot" style="left: 55.8652%; top: 5.68268%; animation-delay: 18.9241s; animation-duration: 16.7576s;"></div><div class="data-dot" style="left: 79.6037%; top: 1.38452%; animation-delay: 3.75165s; animation-duration: 15.1966s;"></div><div class="data-dot" style="left: 42.8055%; top: 43.5223%; animation-delay: 10.4431s; animation-duration: 23.8707s;"></div><div class="data-dot" style="left: 31.5623%; top: 96.9999%; animation-delay: 3.29411s; animation-duration: 16.0802s;"></div><div class="data-dot" style="left: 8.24955%; top: 42.2677%; animation-delay: 1.4566s; animation-duration: 23.9741s;"></div></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <div class="fade-in visible">
+                <p class="text-accent text-sm md:text-base mb-4 font-mono">Hi, my name is</p>
+                <h1 class="text-4xl md:text-7xl font-bold mb-4">TSAI-SHIOU HSIEH</h1>
+                <h2 class="text-2xl md:text-4xl font-semibold text-text-light mb-6">Ph.D, Certified Data Analyst</h2>
+                <p class="text-lg md:text-xl text-text-light max-w-2xl mx-auto mb-12">
+                    Transforming Data into Actionable Insights
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#projects" class="btn-primary">View My Work</a>
+                    <a href="#contact" class="btn-secondary">Contact Me</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-primary to-[#112240]">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="section-title fade-in">About Me</h2>
+            <div class="grid md:grid-cols-3 gap-8 mt-12">
+                <div class="md:col-span-2 fade-in">
+                    <div class="card">
+                        <p class="text-text-light leading-relaxed mb-6">
+                            Results-oriented Ph.D. Data Analyst with 10+ years of experience in educational technology and content management, specializing in Python, SQL, and Tableau for actionable insights. Skilled in leveraging data to drive decision-making, with expertise in generative AI tools and data visualization to optimize processes and boost productivity.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <span class="text-accent">📞</span> <span class="text-text-light">+49 176 4275 8128</span>
+                            </div>
+                            <div>
+                                <span class="text-accent">✉️</span> <span class="text-text-light"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6b1f180a02180302041e2b0c060a020745080406">[email&nbsp;protected]</a></span>
+                            </div>
+                            <div>
+                                <span class="text-accent">📍</span> <span class="text-text-light">Köln, Germany</span>
+                            </div>
+                            <div>
+                                <span class="text-accent">🌍</span> <span class="text-text-light">German Citizenship</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <div class="grid grid-cols-1 gap-4">
+                        <div class="stat-card">
+                            <span class="stat-number">10+</span>
+                            <span class="text-text-light text-sm">Years Experience</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">89%</span>
+                            <span class="text-text-light text-sm">Success Rate</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">50K+</span>
+                            <span class="text-text-light text-sm">Users Analyzed</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="section-title fade-in">Experience</h2>
+            <div class="timeline mt-12">
+                <div class="timeline-item fade-in">
+                    <div class="card">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-semibold text-accent">Data Analyst</h3>
+                                <p class="text-text-light">Webeet</p>
+                            </div>
+                            <div class="text-sm text-text-light mt-2 md:mt-0">
+                                <div>11.2024 - Present</div>
+                                <div>Köln, Germany</div>
+                            </div>
+                        </div>
+                        <ul class="list-disc list-inside text-text-light space-y-2">
+                            <li>Developed and fine-tuned LLM-based workflows to enhance data extraction efficiency and accuracy</li>
+                            <li>Utilized BigQuery, Python, and SQL to analyze large datasets, delivering actionable insights for business decisions</li>
+                            <li>Collaborated with cross-functional teams to optimize data pipelines and reporting processes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="card">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-semibold text-accent">Chief Content Officer &amp; Co-Founder</h3>
+                                <p class="text-text-light">MamaHelp Bank</p>
+                            </div>
+                            <div class="text-sm text-text-light mt-2 md:mt-0">
+                                <div>06.2024 - Present</div>
+                                <div>Köln, Germany</div>
+                            </div>
+                        </div>
+                        <ul class="list-disc list-inside text-text-light space-y-2">
+                            <li>Grew newsletter subscribers by 94% within three months through strategic content planning</li>
+                            <li>Leveraged Google Analytics to track audience engagement and optimize content performance</li>
+                            <li>Led content strategy to drive brand awareness and user engagement</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="card">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-semibold text-accent">Content Manager</h3>
+                                <p class="text-text-light">Learnship Networks GmbH</p>
+                            </div>
+                            <div class="text-sm text-text-light mt-2 md:mt-0">
+                                <div>01.2022 - 12.2023</div>
+                                <div>Köln, Germany</div>
+                            </div>
+                        </div>
+                        <ul class="list-disc list-inside text-text-light space-y-2">
+                            <li>Recognized as Employee of the Month for exceptional contributions to team success</li>
+                            <li>Trained teams on AI tools, improving workflow efficiency and productivity</li>
+                            <li>Managed content operations and collaborated with global teams to deliver high-quality educational materials</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="card">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-semibold text-accent">Global Academic and Career Consultant</h3>
+                                <p class="text-text-light">Freelance</p>
+                            </div>
+                            <div class="text-sm text-text-light mt-2 md:mt-0">
+                                <div>2017 - 2021</div>
+                                <div>New York, NY, USA</div>
+                            </div>
+                        </div>
+                        <ul class="list-disc list-inside text-text-light space-y-2">
+                            <li>Achieved an 89% success rate in helping clients secure positions in top universities and companies</li>
+                            <li>Optimized resumes and cover letters using ATS best practices, increasing client interview rates</li>
+                            <li>Provided personalized career coaching and application strategy guidance</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="card">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-semibold text-accent">Instructional Technologist</h3>
+                                <p class="text-text-light">Macaulay Honors College, CUNY</p>
+                            </div>
+                            <div class="text-sm text-text-light mt-2 md:mt-0">
+                                <div>2008 - 2012</div>
+                                <div>New York, NY, USA</div>
+                            </div>
+                        </div>
+                        <ul class="list-disc list-inside text-text-light space-y-2">
+                            <li>Advised 20 professors and 400 students on integrating technology into teaching and learning</li>
+                            <li>Designed and implemented educational technology solutions to enhance student engagement</li>
+                            <li>Conducted workshops and training sessions on digital tools and platforms</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="card">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-semibold text-accent">Assessment Research &amp; Educational Technologies Coordinator</h3>
+                                <p class="text-text-light">Queens College, CUNY</p>
+                            </div>
+                            <div class="text-sm text-text-light mt-2 md:mt-0">
+                                <div>2007 - 2008</div>
+                                <div>New York, NY, USA</div>
+                            </div>
+                        </div>
+                        <ul class="list-disc list-inside text-text-light space-y-2">
+                            <li>Coordinated assessment research initiatives and educational technology projects</li>
+                            <li>Analyzed data to evaluate program effectiveness and inform decision-making</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="card">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-semibold text-accent">Writing Fellow</h3>
+                                <p class="text-text-light">Queens College, CUNY</p>
+                            </div>
+                            <div class="text-sm text-text-light mt-2 md:mt-0">
+                                <div>2005 - 2007</div>
+                                <div>New York, NY, USA</div>
+                            </div>
+                        </div>
+                        <ul class="list-disc list-inside text-text-light space-y-2">
+                            <li>Provided writing support and tutoring to undergraduate students</li>
+                            <li>Developed instructional materials to improve student writing skills</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#112240] to-primary">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="section-title fade-in">Skills &amp; Expertise</h2>
+            <div class="grid md:grid-cols-3 gap-8 mt-12">
+                <div class="fade-in">
+                    <div class="card">
+                        <h3 class="text-xl font-semibold text-accent mb-6">Data Analytics</h3>
+                        <div class="flex flex-wrap">
+                            <span class="skill-bar">Python (ML)</span>
+                            <span class="skill-bar">BigQuery</span>
+                            <span class="skill-bar">SQL</span>
+                            <span class="skill-bar">Spreadsheets</span>
+                            <span class="skill-bar">Excel</span>
+                            <span class="skill-bar">Tableau</span>
+                            <span class="skill-bar">Looker</span>
+                            <span class="skill-bar">SPSS</span>
+                            <span class="skill-bar">ATLAS.ti</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <div class="card">
+                        <h3 class="text-xl font-semibold text-accent mb-6">Web &amp; EdTech</h3>
+                        <div class="flex flex-wrap">
+                            <span class="skill-bar">LMS Systems</span>
+                            <span class="skill-bar">WordPress</span>
+                            <span class="skill-bar">HTML/CSS</span>
+                            <span class="skill-bar">Jira</span>
+                            <span class="skill-bar">Confluence</span>
+                            <span class="skill-bar">Notion</span>
+                            <span class="skill-bar">Office 365</span>
+                            <span class="skill-bar">Adobe CC</span>
+                            <span class="skill-bar">Generative AI</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <div class="card">
+                        <h3 class="text-xl font-semibold text-accent mb-6">Soft Skills</h3>
+                        <div class="flex flex-wrap">
+                            <span class="skill-bar">Critical Thinking</span>
+                            <span class="skill-bar">Problem-Solving</span>
+                            <span class="skill-bar">Project Management</span>
+                            <span class="skill-bar">Leadership</span>
+                            <span class="skill-bar">Communication</span>
+                            <span class="skill-bar">Adaptability</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="section-title fade-in">Featured Projects</h2>
+            <div class="grid md:grid-cols-2 gap-8 mt-12">
+                <div class="fade-in">
+                    <div class="project-card">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-semibold">Metro Car</h3>
+                            <span class="text-accent text-sm font-mono">Group Project</span>
+                        </div>
+                        <p class="text-text-light mb-4">Led team in analyzing customer journey and conversion funnels for metro car service, implementing advanced funnel analysis techniques.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs px-3 py-1 bg-accent bg-opacity-10 text-accent rounded-full">SQL</span>
+                            <span class="text-xs px-3 py-1 bg-accent bg-opacity-10 text-accent rounded-full">Python</span>
+                            <span class="text-xs px-3 py-1 bg-accent bg-opacity-10 text-accent rounded-full">Funnel Analysis</span>
+                        </div>
+                        <div class="flex items-center gap-4 text-sm">
+                            <span class="text-accent">🏆 Score: 109/100</span>
+                            <span class="text-text-light">Team Leader</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <div class="project-card">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-semibold">Travel Tide</h3>
+                            <span class="text-accent text-sm font-mono">Solo Project</span>
+                        </div>
+                        <p class="text-text-light mb-4">Developed comprehensive customer segmentation model analyzing 50,000 users to identify patterns and improve targeting strategies.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs px-3 py-1 bg-accent bg-opacity-10 text-accent rounded-full">SQL</span>
+                            <span class="text-xs px-3 py-1 bg-accent bg-opacity-10 text-accent rounded-full">Python</span>
+                            <span class="text-xs px-3 py-1 bg-accent bg-opacity-10 text-accent rounded-full">Machine Learning</span>
+                            <span class="text-xs px-3 py-1 bg-accent bg-opacity-10 text-accent rounded-full">Segmentation</span>
+                        </div>
+                        <div class="flex items-center gap-4 text-sm">
+                            <span class="text-accent">📊 50,000 Users</span>
+                            <span class="text-text-light">ML-Powered</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-primary to-[#112240]">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="section-title fade-in">Education</h2>
+            <div class="grid md:grid-cols-2 gap-6 mt-12">
+                <div class="fade-in">
+                    <div class="card">
+                        <h3 class="text-xl font-semibold text-accent mb-2">Data Analytics &amp; Data Science</h3>
+                        <p class="text-text-light">Masterschool</p>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <div class="card">
+                        <h3 class="text-xl font-semibold text-accent mb-2">Ph.D. in Psychology</h3>
+                        <p class="text-text-light">City University of New York</p>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <div class="card">
+                        <h3 class="text-xl font-semibold text-accent mb-2">M.Phil. in Psychology</h3>
+                        <p class="text-text-light">City University of New York</p>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <div class="card">
+                        <h3 class="text-xl font-semibold text-accent mb-2">M.S. in Building &amp; Planning</h3>
+                        <p class="text-text-light">National Taiwan University</p>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <div class="card">
+                        <h3 class="text-xl font-semibold text-accent mb-2">B.S. in Zoology</h3>
+                        <p class="text-text-light">National Taiwan University</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications & Awards -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="fade-in">
+                    <h2 class="section-title">Certifications</h2>
+                    <div class="space-y-4 mt-8">
+                        <div class="card">
+                            <h3 class="text-lg font-semibold text-accent">Google Data Analytics Professional Certificate</h3>
+                            <p class="text-text-light text-sm">Coursera | 2024</p>
+                        </div>
+                        <div class="card">
+                            <h3 class="text-lg font-semibold text-accent">Data Analytics</h3>
+                            <p class="text-text-light text-sm">Masterschool | 2024</p>
+                        </div>
+                        <div class="card">
+                            <h3 class="text-lg font-semibold text-accent">Intermediate Python</h3>
+                            <p class="text-text-light text-sm">DataCamp | 2024</p>
+                        </div>
+                        <div class="card">
+                            <h3 class="text-lg font-semibold text-accent">UX and Agile Certifications</h3>
+                            <p class="text-text-light text-sm">LinkedIn Learning | 2023</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <h2 class="section-title">Awards</h2>
+                    <div class="space-y-4 mt-8">
+                        <div class="card">
+                            <h3 class="text-lg font-semibold text-accent">Award of Excellence for Most Applied Potential</h3>
+                            <p class="text-text-light text-sm">All Psych Research Conference, CUNY</p>
+                        </div>
+                        <div class="card">
+                            <h3 class="text-lg font-semibold text-accent">Presidential Research Fund</h3>
+                            <p class="text-text-light text-sm">CUNY</p>
+                        </div>
+                        <div class="card">
+                            <h3 class="text-lg font-semibold text-accent">University Fellowship</h3>
+                            <p class="text-text-light text-sm">Graduate Center, CUNY</p>
+                        </div>
+                        <div class="card">
+                            <h3 class="text-lg font-semibold text-accent">Doctoral Exam: Passed with Distinction</h3>
+                            <p class="text-text-light text-sm">CUNY</p>
+                        </div>
+                        <div class="card">
+                            <h3 class="text-lg font-semibold text-accent">Presidential Award (Top 5%)</h3>
+                            <p class="text-text-light text-sm">National Taiwan University</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Languages Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#112240] to-primary">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="section-title fade-in">Languages</h2>
+            <div class="grid md:grid-cols-2 gap-6 mt-12">
+                <div class="fade-in">
+                    <div class="card">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-semibold">English</span>
+                            <span class="text-accent">C2 - Full Professional</span>
+                        </div>
+                        <div class="lang-bar">
+                            <div class="lang-progress" style="width: 95%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <div class="card">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-semibold">Mandarin Chinese</span>
+                            <span class="text-accent">Native Speaker</span>
+                        </div>
+                        <div class="lang-bar">
+                            <div class="lang-progress" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <div class="card">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-semibold">German</span>
+                            <span class="text-accent">B1/B2 - Working</span>
+                        </div>
+                        <div class="lang-bar">
+                            <div class="lang-progress" style="width: 65%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <div class="card">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-semibold">Spanish</span>
+                            <span class="text-accent">A1/A2 - Basic</span>
+                        </div>
+                        <div class="lang-bar">
+                            <div class="lang-progress" style="width: 30%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="section-title fade-in text-center">Get In Touch</h2>
+            <div class="grid md:grid-cols-2 gap-8 mt-12">
+                <div class="fade-in">
+                    <div class="card">
+                        <h3 class="text-xl font-semibold text-accent mb-6">Contact Information</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3">
+                                <span class="text-accent text-xl">📧</span>
+                                <div>
+                                    <p class="text-sm text-text-light">Email</p>
+                                    <a href="/cdn-cgi/l/email-protection#80f4f3e1e9f3e8e9eff5c0e7ede1e9ecaee3efed" class="text-white hover:text-accent transition-colors"><span class="__cf_email__" data-cfemail="80f4f3e1e9f3e8e9eff5c0e7ede1e9ecaee3efed">[email&nbsp;protected]</span></a>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="text-accent text-xl">📱</span>
+                                <div>
+                                    <p class="text-sm text-text-light">Phone</p>
+                                    <a href="tel:+491764275128" class="text-white hover:text-accent transition-colors">+49 176 4275 8128</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="text-accent text-xl">📍</span>
+                                <div>
+                                    <p class="text-sm text-text-light">Location</p>
+                                    <p class="text-white">Köln, Germany</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <div class="card">
+                        <h3 class="text-xl font-semibold text-accent mb-6">Send a Message</h3>
+                        <form class="contact-form" id="contactForm">
+                            <input type="text" placeholder="Your Name" required="">
+                            <input type="email" placeholder="Your Email" required="">
+                            <textarea rows="4" placeholder="Your Message" required=""></textarea>
+                            <button type="submit" class="btn-secondary w-full">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4 sm:px-6 lg:px-8 border-t border-accent border-opacity-20">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="text-center md:text-left">
+                    <p class="text-text-light text-sm">© 2025 Tsai-Shiou Hsieh. All rights reserved.</p>
+                    <p class="text-text-light text-xs mt-1">Built with passion for data</p>
+                </div>
+                <div class="flex gap-6 text-sm">
+                    <a href="#about" class="text-text-light hover:text-accent transition-colors">About</a>
+                    <a href="#experience" class="text-text-light hover:text-accent transition-colors">Experience</a>
+                    <a href="#projects" class="text-text-light hover:text-accent transition-colors">Projects</a>
+                    <a href="#contact" class="text-text-light hover:text-accent transition-colors">Contact</a>
+                </div>
+                <a href="https://kuse.ai" target="_blank" rel="noopener noreferrer" class="kuse-branding" style="">
+                    <span>made with</span>
+                    <svg viewBox="0,0,160,44" xmlns="http://www.w3.org/2000/svg"><path d="m.01,20.65C-.43,8.25,9.3-2.03,22.04.34,34.78,2.72,43.29,8.32,43.29,22.9s-8.66,19.01-22.03,20.3C7.9,44.5.46,33.05.01,20.65z" fill="currentColor"></path><path fill-rule="evenodd" clip-rule="evenodd" d="m146.76,7.94c8.07,0,13.24,6.15,13.24,14.58v1.39h-20.75c.45,4.05,3.51,7.37,8.57,7.37,2.62,0,5.73-1.05,7.62-2.94l2.67,3.83c-2.67,2.55-6.62,3.88-10.9,3.88-8.07,0-14.08-5.6-14.08-14.08,0-7.76,5.67-14.02,13.63-14.02zm0,4.77c-5.01,0-7.29,3.83-7.57,7.1h15.13c-.11-3.16-2.28-7.1-7.57-7.1z" fill="currentColor"></path><path d="m86.64,24.49c0,4.15,2.39,6.84,6.84,6.84,4.4,0,6.84-2.69,6.84-6.84V8.55h5.37v16.33c0,6.7-4.06,11.14-12.21,11.14-8.21,0-12.21-4.5-12.21-11.09V8.55h5.37v15.94zm32.99-16.55c4.49,0,8.06,1.47,10.6,3.86l-2.59,3.81c-2.05-2-5.28-3.08-8.06-3.08-2.88,0-4.84,1.37-4.84,3.32,0,1.91,2.64,2.54,5.81,3.27,4.59,1.08,10.26,2.4,10.26,8.46,0,4.94-3.76,8.41-11.14,8.41-4.98,0-8.94-1.76-11.24-4.11l2.54-4.11c1.86,1.91,5.18,3.67,8.84,3.67,3.91,0,5.57-1.66,5.57-3.62,0-2.3-2.88-2.98-6.21-3.76-4.54-1.08-9.87-2.3-9.87-8.06,0-4.5,4.2-8.06,10.31-8.06zM60.79,20.82,71.44,8.55h6.5L66.46,21.26,78.82,35.44h-6.5l-9.28-11.1-2.25,2.49v8.6h-5.33V8.55h5.33v12.27z" fill="currentColor"></path></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Animated background dots
+        const heroBg = document.getElementById(`heroBg`);
+        for (let i = 0; i < 50; i++) {
+            const dot = document.createElement(`div`);
+            dot.className = `data-dot`;
+            dot.style.left = `${Math.random() * 100}%`;
+            dot.style.top = `${Math.random() * 100}%`;
+            dot.style.animationDelay = `${Math.random() * 20}s`;
+            dot.style.animationDuration = `${15 + Math.random() * 10}s`;
+            heroBg.appendChild(dot);
+        }
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: `0px 0px -50px 0px`
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add(`visible`);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll(`.fade-in`).forEach(el => {
+            observer.observe(el);
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById(`navbar`);
+        window.addEventListener(`scroll`, () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add(`scrolled`);
+            } else {
+                navbar.classList.remove(`scrolled`);
+            }
+        });
+
+        // Contact form handling
+        document.getElementById(`contactForm`).addEventListener(`submit`, (e) => {
+            e.preventDefault();
+            alert(`Thank you for your message! I'll get back to you soon.`);
+            e.target.reset();
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll(`a[href^="#"]`).forEach(anchor => {
+            anchor.addEventListener(`click`, function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute(`href`));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: `smooth`,
+                        block: `start`
+                    });
+                }
+            });
+        });
+
+        // Animate language progress bars on scroll
+        const langBars = document.querySelectorAll(`.lang-progress`);
+        const langObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const width = entry.target.style.width;
+                    entry.target.style.width = `0`;
+                    setTimeout(() => {
+                        entry.target.style.width = width;
+                    }, 100);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        langBars.forEach(bar => langObserver.observe(bar));
+    </script>
+    <script src="https://cdn.kuse.ai/sdk.prd.js"></script>
+
+</body></html>
